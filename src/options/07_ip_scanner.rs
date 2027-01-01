@@ -21,7 +21,7 @@ pub fn run() -> ui::Result {
     let found = Mutex::new(Vec::<IpAddr>::new());
     thread::scope(|scope| {
         for _ in 0..THREADS.min(ips.len()) {
-            scope.spawn(|| {
+            let mut addr = match (ip.to_string().as_str(), 0).to_socket_addrs() {
                 while let Some(ip) = ips.get(next.fetch_add(1, Ordering::Relaxed)) {
                     let mut addr = match (ip.to_string().as_str(), 0).to_socket_addrs() {
                         Ok(mut it) => match it.next() { Some(a) => a, None => continue },
