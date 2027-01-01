@@ -1,6 +1,7 @@
 # MultiBatch-V2
-
 A Windows command-line multi-tool for network and OSINT tasks, built in Rust.
+<img width="870" height="522" alt="image" src="https://github.com/user-attachments/assets/d834e199-036f-40cc-9ae7-e7a1f5839a0f" />
+## Features
 
 - Show My IP
 - DNS Lookup
